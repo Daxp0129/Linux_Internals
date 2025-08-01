@@ -1,0 +1,40 @@
+#Here is a simplified code for getchar that has a bug (not because it is simplified). Please figure out where.
+
+
+int getchar (void)
+{
+    static char buf[BUFSIZE];
+    static char *bufp;
+    static int  n = 0;
+  
+    if (n == 0) {
+       n = read(0, buf, BUFSIZE);
+       bufp = buf;
+    }
+  
+    if (n > 0) {
+        n -= 1;
+        return *bufp++;
+    } else
+        return EOF;
+}
+
+
+
+ Bug in simplified getchar():
+if (n == 0) {
+   n = read(0, buf, BUFSIZE);
+   bufp = buf;
+}
+
+
+Bug: On first EOF, read() returns 0, so bufp is not initialized, but used anyway in *bufp++.
+
+Fix:
+if (n == 0) {
+   n = read(0, buf, BUFSIZE);
+   if (n <= 0)
+       return EOF;
+   bufp = buf;
+}
+

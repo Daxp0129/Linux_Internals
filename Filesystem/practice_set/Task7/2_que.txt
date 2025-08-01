@@ -1,0 +1,6 @@
+Why is getchar() faster than fread(c, 1, 1, stdin)?
+getchar() uses an internal buffer. It calls read() once for a large block, and then returns one character at a time from that block (very fast in memory).
+
+fread(c, 1, 1, stdin), although buffered, restarts the internal logic and copies data into your buffer—incurring overhead every call.
+
+So, getchar() is optimized for per-character reads within buffered context.

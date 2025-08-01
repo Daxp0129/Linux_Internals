@@ -1,0 +1,6 @@
+What can we infer about the standard I/O library?
+Standard I/O (fread, fwrite, getchar, etc.) is buffered, meaning it reduces the number of expensive system calls by reading larger chunks into an internal buffer.
+
+It’s more efficient than using read()/write() per byte due to fewer system calls.
+
+Performance improves dramatically when working with buffered reads/writes, especially with larger data.
